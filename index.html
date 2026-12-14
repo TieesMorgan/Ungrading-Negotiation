@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EDUC 5103G • Grade Negotiation Presentation — Tiees Morgan</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-elevated: #273549;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --gold: #fbbf24;
+      --gold-soft: rgba(251, 191, 36, 0.14);
+      --border: #334155;
+      --success: #34d399;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Navigation & Timer Bar */
+    header {
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .course-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .course-code {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      letter-spacing: 0.04em;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .student-meta {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .student-meta strong {
+      color: var(--text);
+    }
+
+    .controls-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .timer-box {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.88rem;
+    }
+
+    .timer-display {
+      font-weight: 700;
+      color: var(--gold);
+      min-width: 44px;
+    }
+
+    .timer-display.flex-zone {
+      color: #f87171;
+    }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--text);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    button:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    button.primary {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+    }
+
+    button.primary:hover {
+      background: #7dd3fc;
+      color: #0f172a;
+    }
+
+    /* Slide Tabs */
+    nav.slide-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+    }
+
+    .tab-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    /* Main Deck Container */
+    main {
+      flex: 1;
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.75rem 1.5rem 3rem;
+    }
+
+    .slide {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide-header {
+      margin-bottom: 1.5rem;
+      border-left: 4px solid var(--accent);
+      padding-left: 1rem;
+    }
+
+    .slide-kicker {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .lead {
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+      font-size: 0.98rem;
+    }
+
+    /* Cards Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.15rem;
+      margin-top: 1.25rem;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+
+    .card h3 {
+      font-size: 1.02rem;
+      color: var(--accent);
+      margin-bottom: 0.55rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card p {
+      font-size: 0.92rem;
+      color: #e2e8f0;
+    }
+
+    .pill {
+      font-size: 0.72rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      background: var(--surface-elevated);
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Callout Banner */
+    .callout {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(251, 191, 36, 0.08));
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 12px;
+      padding: 1.15rem 1.35rem;
+      margin-bottom: 1.25rem;
+      font-size: 0.95rem;
+    }
+
+    /* Filter Pills for Matrix */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .filter-btn {
+      font-size: 0.8rem;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      background: var(--surface);
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+    }
+
+    /* Evidence Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.89rem;
+    }
+
+    th {
+      background: var(--surface-elevated);
+      color: var(--accent);
+      text-align: left;
+      padding: 0.85rem 1rem;
+      font-weight: 700;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 0.9rem 1rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      color: #e2e8f0;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr.hidden-row {
+      display: none;
+    }
+
+    .deliverable-title {
+      font-weight: 700;
+      color: var(--text);
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+
+    .tag-chip {
+      display: inline-block;
+      font-size: 0.72rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    /* Grade Hero Box */
+    .grade-hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.5rem;
+      background: var(--surface);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      border-radius: 14px;
+      padding: 1.35rem 1.6rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .grade-letter {
+      width: 76px;
+      height: 76px;
+      border-radius: 16px;
+      background: var(--gold-soft);
+      border: 2px solid var(--gold);
+      color: var(--gold);
+      font-size: 2.5rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .grade-details h2 {
+      font-size: 1.2rem;
+      color: var(--gold);
+      margin-bottom: 0.25rem;
+    }
+
+    .grade-details p {
+      font-size: 0.94rem;
+      color: #e2e8f0;
+    }
+
+    /* Footer Controls */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .nav-arrows {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    /* Print Styles */
+    @media print {
+      body {
+        background: #ffffff;
+        color: #0f172a;
+      }
+      header, nav.slide-tabs, footer, .filter-bar, .controls-group {
+        display: none !important;
+      }
+      main {
+        padding: 0;
+        max-width: 100%;
+      }
+      .slide {
+        display: block !important;
+        page-break-after: always;
+        margin-bottom: 2rem;
+      }
+      .slide:last-child {
+        page-break-after: auto;
+      }
+      .card, .table-wrap, .grade-hero, .callout {
+        background: #f8fafc;
+        border: 1px solid #cbd5e1;
+        color: #0f172a;
+      }
+      .card p, td, .grade-details p {
+        color: #1e293b;
+      }
+      h1, .deliverable-title {
+        color: #0f172a;
+      }
+      .card h3, th, .slide-kicker {
+        color: #0369a1;
+      }
+      .grade-letter, .grade-details h2 {
+        color: #b45309;
+        border-color: #b45309;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="course-badge">
+      <span class="course-code">EDUC 5103G</span>
+      <div class="student-meta">
+        <strong>Tiees Morgan</strong> &bull; Grade Negotiation Rationale &bull; Instructor: Dr. Roland van Oostveen
+      </div>
+    </div>
+
+    <div class="controls-group">
+      <div class="timer-box" title="10-minute target + 5-minute flex time">
+        <span>Timer:</span>
+        <span id="timerDisplay" class="timer-display">00:00</span>
+        <span style="color: var(--text-muted); font-size: 0.78rem;">/ 10:00 (+5m)</span>
+        <button id="timerToggle" onclick="toggleTimer()">Start</button>
+        <button onclick="resetTimer()">Reset</button>
+      </div>
+      <button onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </header>
+
+  <nav class="slide-tabs" role="tablist">
+    <button class="tab-btn active" onclick="goToSlide(0)">1. Value of Learning (Q1)</button>
+    <button class="tab-btn" onclick="goToSlide(1)">2. Feedback &rarr; Action Matrix</button>
+    <button class="tab-btn" onclick="goToSlide(2)">3. Proposed Grade Value (Q2)</button>
+    <button class="tab-btn" onclick="goToSlide(3)">4. Visual Overview Summary</button>
+  </nav>
+
+  <main>
+    <!-- SLIDE 1: QUESTION 1 -->
+    <section class="slide active" id="slide-0">
+      <div class="slide-header">
+        <div class="slide-kicker">Question 1 &bull; Course Learning Synthesis (~3.5 Mins)</div>
+        <h1>What is the value of what you experienced and learned over the course?</h1>
+        <p class="lead">From theoretical framework to lived collaborative practice across PBL Scenarios A–D, WebKF, and scholarly peer review.</p>
+      </div>
+
+      <div class="callout">
+        <strong>Core Synthesis:</strong> At the start of EDUC 5103G, the <strong>Fully Online Learning Community (FOLC)</strong> model was purely theoretical. By Scenario D, the interdependence of <strong>Social Presence (SP)</strong>, <strong>Cognitive Presence (CP)</strong>, <strong>Collaborative Learning</strong>, and <strong>Digital Space</strong> crystallized: students construct knowledge together socially when relational trust is intentionally cultivated.
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>PBL Inquiry &amp; Scenarios A–D <span class="pill">Relational Trust</span></h3>
+          <p>Navigating open-ended, ill-structured problems across Scenarios A through D showed that cognitive presence deepens in proportion to mutual trust built through social presence; when SP is weak, CP suffers. Because FOLC flattens instructor hierarchy, our team co-defined problems and negotiated evidence criteria—proving effective online design requires intentional facilitation rather than passive delivery.</p>
+        </div>
+
+        <div class="card">
+          <h3>Knowledge Forum (WebKF) Discourse <span class="pill">Iterative Inquiry</span></h3>
+          <p>Engaging continuously with Knowledge Forum views framed knowledge-building as an iterative, community-driven process rather than an isolated task. Navigating WebKF sharpened my critical evaluation of how asynchronous text-based spaces foster reflection and give quieter voices space, while exposing practical hurdles like preventing early brainstorming overload and keeping contributions visible.</p>
+        </div>
+
+        <div class="card">
+          <h3>Final Paper &amp; Peer Review <span class="pill">17 Revisions</span></h3>
+          <p>Co-authoring and revising our comparative paper (evaluating Discord alongside Canvas across FOLC dimensions) provided rigorous training in academic synthesis, scholarly rebuttal, and editorial precision. Acting on 17 structured peer recommendations from Eline, Tianyue (Fiona), and Keisa strengthened my ability to translate educational theory into balanced, evidence-based scholarly writing.</p>
+        </div>
+
+        <div class="card">
+          <h3>Peer Feedback &amp; Self-Reflection <span class="pill">Above Standard</span></h3>
+          <p>Across PBL sharing sessions, peer feedback consistently recognized my contributions as mostly <strong>"Above Standard"</strong> in problem recognition, logical organization, depth of research, and practical solution design. Constructive peer critique prompted me to streamline presentation density and prioritize high-impact discussion prompts across successive scenarios.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: EVIDENCE MATRIX -->
+    <section class="slide" id="slide-1">
+      <div class="slide-header">
+        <div class="slide-kicker">Evidence Portfolio &bull; Feedback &amp; Actions Taken (~4.5 Mins)</div>
+        <h1>Course Feedback &amp; Concrete Revisions Implemented</h1>
+        <p class="lead">Specific peer and rubric feedback reviewed across deliverables and the concrete changes executed in response.</p>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterMatrix('all', this)">All Deliverables (5)</button>
+        <button class="filter-btn" onclick="filterMatrix('pbl', this)">PBL Scenarios A–D</button>
+        <button class="filter-btn" onclick="filterMatrix('paper', this)">Final Proposal Paper (17 Changes)</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 24%;">Course Deliverable</th>
+              <th style="width: 36%;">Feedback Received</th>
+              <th style="width: 40%;">Concrete Actions Taken in Response</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-cat="pbl">
+              <td>
+                <span class="deliverable-title">PBL Scenarios A &amp; B</span>
+                <span class="tag-chip">Early Sharing Sessions</span>
+              </td>
+              <td>Peer ratings recognized strong problem recognition and research depth, while noting opportunities to streamline slide density and sharpen discussion prompts.</td>
+              <td>Reduced slide text density in subsequent deliverables, structured visual takeaways around FOLC dimensions, and shifted sharing sessions toward targeted, high-impact inquiry prompts (e.g., <em>"What factors should determine whether an instructor chooses Discord, Canvas, or a combination of both?"</em>).</td>
+            </tr>
+            <tr data-cat="pbl">
+              <td>
+                <span class="deliverable-title">PBL Scenarios C &amp; D</span>
+                <span class="tag-chip">Later Sharing Sessions</span>
+              </td>
+              <td>Peers noted the team clearly evaluated multiple options—Discord only, Canvas only, or a hybrid—and proposed Canvas as the administrative anchor with Discord as the social back channel, while recommending stronger empirical citations and practical implementation details.</td>
+              <td>Integrated relational trust-building strategies into synchronous team coordination, balanced facilitation across group members, and linked proposed hybrid solutions directly to empirical course literature.</td>
+            </tr>
+            <tr data-cat="paper">
+              <td>
+                <span class="deliverable-title">Final Paper: Scope &amp; Balance</span>
+                <span class="tag-chip">Peer Changes #1, #3, #6, #8, #11, #14</span>
+              </td>
+              <td>Eline, Tianyue (Fiona), and Keisa noted the paper needed explicit literature-selection criteria, transparent scope, and an even evaluation of Canvas alongside Discord rather than favoring Discord's channels.</td>
+              <td>Added explicit scope and literature-selection rationale (without overclaiming a systematic review), balanced Canvas's structured forums and group tools against Discord's real-time channels, and added a side-by-side FOLC comparison table (Change #3).</td>
+            </tr>
+            <tr data-cat="paper">
+              <td>
+                <span class="deliverable-title">Final Paper: CP, UDL &amp; Nuance</span>
+                <span class="tag-chip">Peer Changes #2, #4, #7, #12, #13</span>
+              </td>
+              <td>Peers requested concrete scaffolding examples for Discord's rapid streams, a Universal Design for Learning (UDL) accessibility framing, and tempered conclusions distinguishing platform affordances from empirical outcomes.</td>
+              <td>Embedded instructional scaffolding examples, framed visual clutter and assistive-technology barriers within UDL principles (alongside privacy and moderation risks), explained how facilitation converts interaction into CP, and tempered claims to position Discord as an LMS complement.</td>
+            </tr>
+            <tr data-cat="paper">
+              <td>
+                <span class="deliverable-title">Final Paper: Structure &amp; APA 7th</span>
+                <span class="tag-chip">Peer Changes #5, #9, #10, #15–#17</span>
+              </td>
+              <td>Keisa, Eline, and Tianyue flagged redundant sentences, blurred findings/discussion boundaries, and a citation date mismatch (<em>Lauricella et al., 2023</em> vs. <em>2024</em>).</td>
+              <td>Consolidated repetitive implementation passages, separated Findings from Discussion, linked every platform feature to its FOLC dimension, reconciled the <em>Lauricella et al.</em> citation discrepancy, and verified full APA 7th compliance across all references.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: QUESTION 2 -->
+    <section class="slide" id="slide-2">
+      <div class="slide-header">
+        <div class="slide-kicker">Question 2 &bull; Grade Proposal &amp; Rationale (~2 Mins)</div>
+        <h1>What is the grade value of that learning?</h1>
+        <p class="lead">Evaluated through Ontario Tech University's grading descriptors and FOLC's triangulated assessment lens.</p>
+      </div>
+
+      <div class="grade-hero">
+        <div class="grade-letter">A</div>
+        <div class="grade-details">
+          <h2>Proposed Grade Value: A — "Very Good to Excellent — Mastery of the Course Material"</h2>
+          <p>Applying FOLC's triangulated assessment model—combining <strong>learning artifacts</strong>, <strong>peer critique</strong>, and <strong>self-reflection</strong>—my work across the semester meets the benchmark for an <strong>A</strong> across four core pillars:</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>1. Mastery of Literature &amp; Synthesis <span class="pill">Artifacts</span></h3>
+          <p>Contributions across PBL Scenarios A–D and the Final Paper moved beyond surface-level summaries to demonstrate comprehensive command of FOLC literature, translating SP, CP, Collaborative Learning, and Digital Space into balanced comparative analysis and actionable design strategies.</p>
+        </div>
+
+        <div class="card">
+          <h3>2. High-Quality Discourse &amp; Facilitation <span class="pill">Community</span></h3>
+          <p>In Knowledge Forum views and synchronous PBL sessions, I actively shared teaching and facilitation responsibilities—bridging ideas across team boundaries, mitigating early brainstorming overload, and offering constructive critique that advanced peer inquiry.</p>
+        </div>
+
+        <div class="card">
+          <h3>3. Metacognitive Growth &amp; Responsiveness <span class="pill">Peer Critique</span></h3>
+          <p>Rather than treating peer review as a compliance exercise, I systematically logged and integrated 17 peer recommendations on our Final Paper and adapted my PBL presentation density and questioning across Scenarios A–D, yielding demonstrably stronger scholarly outputs.</p>
+        </div>
+
+        <div class="card">
+          <h3>4. "Above Standard" Collaboration <span class="pill">Self-Reflection</span></h3>
+          <p>On the Collaboration Rubric, I self-assessed at the <strong>Above Standard</strong> level across all three criteria—taking initiative on tasks and seeking extra feedback, stepping in to support teammates and connect ideas across artifacts, and actively fostering mutual respect.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: VISUAL ONE-PAGER SUMMARY -->
+    <section class="slide" id="slide-3">
+      <div class="slide-header">
+        <div class="slide-kicker">At-a-Glance Visual Anchor &bull; Screen-Share Overview</div>
+        <h1>Triangulated Case for an "A" in EDUC 5103G</h1>
+        <p class="lead">Single-screen visual summary integrating Core Learning Value, Triangulated Evidence, and Proposed Grade.</p>
+      </div>
+
+      <div class="grid-4">
+        <div class="card">
+          <h3>PBL Scenarios A–D</h3>
+          <p><strong>Theory &rarr; Practice:</strong> Co-defined ill-structured problems; learned relational trust (SP) drives deep inquiry (CP). Refined slide density and discussion prompts from peer feedback.</p>
+        </div>
+        <div class="card">
+          <h3>Knowledge Forum</h3>
+          <p><strong>Iterative Building:</strong> Practiced asynchronous reflection, elevated quieter voices, and bridged team insights while managing early brainstorming overload.</p>
+        </div>
+        <div class="card">
+          <h3>Final Proposal Paper</h3>
+          <p><strong>Scholarly Rigor:</strong> Executed 17 peer revisions (scope, UDL framing, Discord/Canvas FOLC matrix, and APA 7th verification) for balanced comparative synthesis.</p>
+        </div>
+        <div class="card">
+          <h3>Triangulated "A"</h3>
+          <p><strong>Ontario Tech Policy:</strong> <em>Very Good to Excellent Mastery</em> verified across course artifacts, "Above Standard" peer ratings, and rubric self-assessment.</p>
+        </div>
+      </div>
+
+      <div class="callout" style="margin-top: 1.35rem; margin-bottom: 0;">
+        <strong>Closing Statement:</strong> Grounded in documented growth across Scenarios A–D, Knowledge Forum discourse, and our 17 peer-reviewed Final Paper revisions, I respectfully propose a final course grade of <strong>A</strong>.
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div id="slideIndicator">Slide 1 of 4 &bull; Value of Learning (Q1)</div>
+    <div class="nav-arrows">
+      <button onclick="prevSlide()">&larr; Previous</button>
+      <button class="primary" onclick="nextSlide()">Next &rarr;</button>
+    </div>
+  </footer>
+
+  <script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const tabs = document.querySelectorAll('.tab-btn');
+    const slideTitles = [
+      'Slide 1 of 4 • Value of Learning (Q1)',
+      'Slide 2 of 4 • Feedback → Action Matrix',
+      'Slide 3 of 4 • Proposed Grade Value (Q2)',
+      'Slide 4 of 4 • Visual Overview Summary'
+    ];
+
+    function goToSlide(index) {
+      slides[currentSlide].classList.remove('active');
+      tabs[currentSlide].classList.remove('active');
+      currentSlide = (index + slides.length) % slides.length;
+      slides[currentSlide].classList.add('active');
+      tabs[currentSlide].classList.add('active');
+      document.getElementById('slideIndicator').textContent = slideTitles[currentSlide];
+    }
+
+    function nextSlide() {
+      goToSlide(currentSlide + 1);
+    }
+
+    function prevSlide() {
+      goToSlide(currentSlide - 1);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') nextSlide();
+      if (e.key === 'ArrowLeft') prevSlide();
+    });
+
+    // Matrix Filter
+    function filterMatrix(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('tbody tr').forEach(row => {
+        if (category === 'all' || row.dataset.cat === category) {
+          row.classList.remove('hidden-row');
+        } else {
+          row.classList.add('hidden-row');
+        }
+      });
+    }
+
+    // 10-Min + 5-Min Flex Timer
+    let seconds = 0;
+    let timerInterval = null;
+
+    function updateTimerUI() {
+      const mins = String(Math.floor(seconds / 60)).padStart(2, '0');
+      const secs = String(seconds % 60).padStart(2, '0');
+      const display = document.getElementById('timerDisplay');
+      display.textContent = `${mins}:${secs}`;
+      if (seconds >= 600) {
+        display.classList.add('flex-zone');
+      } else {
+        display.classList.remove('flex-zone');
+      }
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById('timerToggle');
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.textContent = 'Resume';
+      } else {
+        timerInterval = setInterval(() => {
+          seconds++;
+          updateTimerUI();
+        }, 1000);
+        btn.textContent = 'Pause';
+      }
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      seconds = 0;
+      updateTimerUI();
+      document.getElementById('timerToggle').textContent = 'Start';
+    }
+  </script>
+</body>
+</html>
