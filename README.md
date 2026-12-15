@@ -1,43 +1,45 @@
-# From Theory to Practice: EDUC 5103G Learning Synthesis
+# From Theory to Practice
+### A Journey of Learning, Growth & Mastery
 
-A reflective academic exhibition and ungrading negotiation portfolio created for **EDUC 5103G** by **Tiees Morgan**. 
+**Author:** Tiees Morgan  
+**Course:** EDUC 5103G — Innovative Online Learning Spaces  
+**Purpose:** End-of-course grade negotiation
 
-🔗 **Live Site:** [tieesmorgan.github.io/Ungrading-Negotiation](https://tieesmorgan.github.io/Ungrading-Negotiation/)
+## Overview
 
----
+A two-page interactive academic artifact presenting my learning journey, concrete responses to peer feedback and evidence-based rationale for a proposed grade of A. The visual narrative follows the revised December 15 grade negotiation rationale.
 
-## 📖 Overview
+## Explore the two questions
 
-This interactive web exhibition synthesizes my learning journey, collaborative inquiry, and scholarly growth throughout EDUC 5103G. Using the **Fully Online Learning Community (FOLC)** model as a lens, this portfolio documents how theory transitioned into practice across Problem-Based Learning (PBL) scenarios, asynchronous discourse, peer review, and a co-authored comparative paper—culminating in a formal proposal for a final grade of **A**.
+- **Question 1 — What is the value of what you experienced and learned over the course?** From theory to lived experience: FOLC, four learning experiences and four feedback-to-action comparisons.
+- **Question 2 — What is the grade value of that learning?** Three complementary evidence sources, four pillars of mastery and my proposed grade of A.
 
-## 🧭 Exhibition Structure
+## Navigation
 
-The site is organized into six progressive sections:
+The first question opens by default. Use the Question 1 / Question 2 links at the top, or the Next / Previous links at the end of each view. Select an expandable detail to reveal supporting evidence. Core information is visible without expanding anything. Back to top returns to the navigation. Print / Save as PDF includes both question views and expands supporting evidence. Printed output may span more than two physical pages.
 
-1. **01 / My Learning Journey:** An overview of the four stages of growth—*Inquiry, Connection, Synthesis,* and *Reflection*.
-2. **02 / Understanding FOLC:** A breakdown of how **Social Presence**, **Cognitive Presence**, **Collaborative Learning**, and **Digital Space** intersect through intentional facilitation.
-3. **03 / Value of My Learning:** Reflections on four core course experiences:
-   - *PBL Inquiry & Collaboration (Scenarios A–D)*
-   - *Knowledge Forum (WebKF) & Asynchronous Discourse*
-   - *Final Paper & Scholarly Review (Comparing Discord and Canvas)*
-   - *Peer Feedback & Self-Reflection*
-4. **04 / Evidence of Growth:** Five concrete examples demonstrating how **17 structured peer recommendations** and session critiques were translated into actionable revisions (including Universal Design for Learning considerations, scope balancing, and APA 7 precision).
-5. **05 / Grade Value of Learning:** A triangulated assessment lens evaluating learning artifacts, peer critique, and self-reflection across four pillars of mastery.
-6. **06 / Proposed Grade:** Final synthesis and rationale supporting a proposed grade of **A** (*Very Good to Excellent*).
+Direct links: append `#question-1` or `#question-2` to the published page URL.
 
-## 📊 Key Highlights
+## Accessibility
 
-- **4** Problem-Based Learning (PBL) scenarios navigated collaboratively
-- **17** Peer review recommendations integrated into the final comparative paper
-- **4** Pillars of mastery demonstrated across course artifacts
-- **3** Collaboration rubric criteria self-assessed as *Above Standard*
+The site is designed toward WCAG 2.2 AA, with semantic headings, a skip link, keyboard-accessible links and native expandable panels, visible focus, accessible SVG descriptions, readable colour contrast, responsive reflow and reduced-motion support. Page changes move focus to the new question heading. Hidden views are removed from keyboard navigation and the accessibility tree. Full independent WCAG certification is not claimed.
 
-## 🛠️ Technical Details & Features
+## Technical details
 
-- **Format:** Single-page responsive web exhibition
-- **Print-Ready:** Includes built-in **Print / Save as PDF** functionality for archival and submission purposes
-- **Hosting:** Deployed via GitHub Pages
+- One standalone `index.html` file containing HTML, CSS, JavaScript and inline SVG.
+- No external libraries, fonts, tracking or analytics.
+- Works offline in a modern browser; if JavaScript is disabled, both questions are visible as a scrolling document.
 
----
+## Deployment
 
-*Created by Tiees Morgan · EDUC 5103G*
+1. Upload `index.html` and `README.md` to the root of a GitHub repository.
+2. In the repository, open **Settings → Pages**.
+3. Under Build and deployment, select **Deploy from a branch**.
+4. Choose the `main` branch and `/ (root)`, then save.
+5. Open the published GitHub Pages URL when deployment completes.
+
+For local use, open `index.html` in a browser. No setup is required.
+
+## Presentation
+
+Use Question 1 for approximately six minutes and Question 2 for four minutes, with up to five additional minutes for discussion. The site is a visual companion to the speaking narrative, not a verbatim transcript. The proposed grade is a personal academic reflection, not an officially awarded result.
